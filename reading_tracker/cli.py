@@ -3,6 +3,7 @@ import argparse
 from reading_tracker.library import (
     add_book,
     get_books,
+    get_stats,
     mark_book_read,
     search_books
 )
@@ -29,6 +30,8 @@ def main():
 
     search_parser = subparsers.add_parser("search")
     search_parser.add_argument("query")
+
+    subparsers.add_parser("stats")
 
     args = parser.parse_args()
 
@@ -60,6 +63,13 @@ def main():
 
         for book in results:
             print(f"{book['title']} by {book['author']}")
+
+    elif args.command == "stats":
+        stats = get_stats()
+        print(f"Total books: {stats['total']}")
+        print(f"Read: {stats['read']}")
+        print(f"Unread: {stats['unread']}")
+        print(f"Completion: {stats['completion']}%")
 
 
 if __name__ == "__main__":

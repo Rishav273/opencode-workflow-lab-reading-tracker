@@ -38,3 +38,18 @@ def search_books(query):
         if query in book["title"].lower()
         or query in book["author"].lower()
     ]
+
+
+def get_stats():
+    books = load_books()
+    total = len(books)
+    read = sum(1 for book in books if book["read"])
+    unread = total - read
+    completion = round(read / total * 100) if total else 0
+
+    return {
+        "total": total,
+        "read": read,
+        "unread": unread,
+        "completion": completion,
+    }

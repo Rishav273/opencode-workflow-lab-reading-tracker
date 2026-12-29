@@ -11,3 +11,14 @@ Rules:
 - Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
 - After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
 - A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.
+
+## Graphify Maintenance
+- Before exploring multiple files or investigating architecture,
+  query the Graphify knowledge graph.
+- Use Graphify to understand dependencies and execution flows.
+- Verify important graph findings against the actual source code.
+- After meaningful source-code changes, run `graphify update .`.
+- Verify that the update succeeds before relying on the refreshed graph.
+- Do not assume the graph is current after uncommitted changes.
+- Treat inferred or ambiguous graph relationships as leads,
+  not verified facts.
